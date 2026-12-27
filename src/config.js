@@ -1,5 +1,6 @@
 'use strict';
 
+const fs = require('node:fs');
 const path = require('node:path');
 
 // The three game formats players can choose from. `area` is the part of the
@@ -92,10 +93,18 @@ function listFromEnv(env, name) {
     .filter(Boolean);
 }
 
+// The app's data file was called pickup-soccer.db before it was renamed. Keep
+// using that file where it is the only one, so updating never hides old games.
+function defaultDatabasePath(dataDir = path.join(__dirname, '..', 'data')) {
+  const current = path.join(dataDir, 'box2box.db');
+  const original = path.join(dataDir, 'pickup-soccer.db');
+  return !fs.existsSync(current) && fs.existsSync(original) ? original : current;
+}
+
 function loadSettings(env = process.env) {
   return {
     port: numberFromEnv(env, 'PORT', 3000),
-    databasePath: env.DATABASE_PATH || path.join(__dirname, '..', 'data', 'box2box.db'),
+    databasePath: env.DATABASE_PATH || defaultDatabasePath(),
     // "demo" credits wallets with play money. Real money needs a licensed
     // payment processor wired into src/payments.js (see README).
     paymentsMode: env.PAYMENTS_MODE || 'demo',
@@ -117,4 +126,4 @@ function loadSettings(env = process.env) {
   };
 }
 
-module.exports = { FORMATS, FORMATIONS, DEFAULT_FORMATIONS, SKILL_LEVELS, US_STATES, loadSettings };
+module.exports = { FORMATS, FORMATIONS, DEFAULT_FORMATIONS, SKILL_LEVELS, US_STATES, defaultDatabasePath, loadSettings };
