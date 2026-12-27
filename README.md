@@ -29,6 +29,10 @@ Any game can be **casual** (free) or a **wager match**.
   | 3v3    | 1-2, 2-1, 1-1-1, GK-2               |
   | 8v8    | 3-3-1, 3-2-2, 2-3-2, 3-1-3          |
   | 11v11  | 4-3-3, 4-4-2, 4-2-3-1, 3-5-2        |
+- **Share the lineup.** "Share lineup image" turns the team on screen into a picture sized for a post or a story. If
+  spots are open it asks for players ("We need 3 more"); a full team gets "Starting XI". Players appear by first name and
+  last initial. The picture is made on the player's own device. Opening the phone's share menu needs the app to be on an
+  `https` address; without one, players can still save the image. On `https`, the picture also shows the game's link.
 - **Report scores.** After kickoff, players report the final score. Their stats (W-D-L, winnings) update on their
   profile.
 - **Wallet.** Add funds, pay entry fees, receive winnings, and withdraw. Every transaction is listed.

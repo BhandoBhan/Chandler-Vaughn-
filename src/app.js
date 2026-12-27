@@ -10,7 +10,7 @@ const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self' https://unpkg.com",
   "style-src 'self' https://unpkg.com",
-  "img-src 'self' data: https://unpkg.com https://tile.openstreetmap.org",
+  "img-src 'self' data: blob: https://unpkg.com https://tile.openstreetmap.org",
   "connect-src 'self' https://nominatim.openstreetmap.org",
   "frame-ancestors 'none'",
   "base-uri 'self'",

@@ -112,11 +112,16 @@ export function phaseBadge(phase) {
   return h('span', { class: `badge phase phase-${phase}` }, PHASE_LABELS[phase]);
 }
 
+// The first whole character, so a name starting with an emoji isn't cut in half.
+export function firstLetter(word) {
+  return [...word][0] || '';
+}
+
 export function initials(name) {
   return name
     .split(/\s+/)
     .slice(0, 2)
-    .map((part) => part[0] || '')
+    .map(firstLetter)
     .join('')
     .toUpperCase();
 }

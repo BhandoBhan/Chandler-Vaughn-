@@ -1249,6 +1249,54 @@ textarea {
   display: none;
 }
 
+.lineup-share {
+  margin-top: 0.6rem;
+}
+
+.share-dialog {
+  width: min(420px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.share-dialog::backdrop {
+  background: rgba(5, 12, 8, 0.65);
+}
+
+.share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.share-head h2 {
+  margin: 0;
+}
+
+.share-preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 45dvh;
+  object-fit: contain;
+  margin: 0.75rem auto;
+  border-radius: var(--radius-small);
+}
+
+.share-dialog .btn-block:last-child {
+  margin-top: 0.5rem;
+}
+
+.share-dialog .form-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
 .details {
   display: grid;
   grid-template-columns: auto 1fr;

@@ -3,6 +3,7 @@ import { session, refreshUser } from '../session.js';
 import { pitch, zoneLabel } from '../pitch.js';
 import { createMap, dot, directionsUrl, FORMAT_COLORS } from '../map.js';
 import { lineupBoard, formationSpots } from '../lineup.js';
+import { openLineupImage } from '../lineup-image.js';
 import {
   h,
   icon,
@@ -167,7 +168,8 @@ export async function renderGame(view, ctx) {
       );
     }
 
-    teamsEl.replaceChildren(
+    // replaceChildren would print the word "null" for the parts that don't apply.
+    const parts = [
       h('div', { class: 'section-head' }, h('h2', {}, 'Lineups'), h('span', { class: 'muted' }, `${game.playerCount}/${game.capacity} players`)),
       h('div', { class: 'lineup-bar' }, h('div', { class: 'segmented', role: 'group', 'aria-label': 'Team' }, tabs), formation),
       lineupBoard({ game, team, selectedId, canTap: (index, player) => canTap(team, player), onTap: (index, player) => onSpot(team, index, player) }),
@@ -180,7 +182,11 @@ export async function renderGame(view, ctx) {
           )
         : null,
       joinHelp(viewer),
-    );
+      game.phase === 'cancelled'
+        ? null
+        : actionButton('Share lineup image', () => openLineupImage(game, team), { class: 'btn btn-light btn-block lineup-share' }),
+    ];
+    teamsEl.replaceChildren(...parts.filter(Boolean));
   }
 
   function gameOpen() {

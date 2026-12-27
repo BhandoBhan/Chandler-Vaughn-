@@ -1,5 +1,5 @@
 import { session } from './session.js';
-import { h, staticHtml, initials } from './ui.js';
+import { h, staticHtml, initials, firstLetter } from './ui.js';
 
 // The lineup board: one team's formation drawn on a pitch, with a shirt in
 // every spot showing who plays there or that it is open. The board runs from
@@ -23,14 +23,13 @@ const BOARD_LINES = `
   </g>
 </svg>`;
 
-const SHIRT = `
-<svg class="shirt" viewBox="0 0 40 40" aria-hidden="true">
-  <path d="M15 3 9 5.5 2 12l5 6 4-3v22h18V15l4 3 5-6-7-6.5L25 3c-1.2 2.6-2.9 4-5 4s-3.8-1.4-5-4Z"/>
-</svg>`;
+// Drawn in a 40 × 40 box.
+export const SHIRT_PATH = 'M15 3 9 5.5 2 12l5 6 4-3v22h18V15l4 3 5-6-7-6.5L25 3c-1.2 2.6-2.9 4-5 4s-3.8-1.4-5-4Z';
+const SHIRT = `<svg class="shirt" viewBox="0 0 40 40" aria-hidden="true"><path d="${SHIRT_PATH}"/></svg>`;
 
 export function shortName(name) {
   const parts = name.trim().split(/\s+/);
-  return parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+  return parts.length > 1 ? `${parts[0]} ${firstLetter(parts[parts.length - 1])}.` : parts[0];
 }
 
 export function formationSpots(game, team) {
